@@ -4,22 +4,10 @@ import Link from "next/link";
 import { useLearning } from "./LearningProvider";
 
 export function PracticeListPage() {
-  const { words, progress, isLoading, replaceProgress } = useLearning();
+  const { words, progress, isLoading } = useLearning();
   const practiceWords = progress.practiceIds
     .map((id) => words.find((item) => item.id === id))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
-
-  function startReviewFrom(wordId: number) {
-    const startingIndex = progress.practiceIds.indexOf(wordId);
-    if (startingIndex === -1) return;
-    replaceProgress({
-      ...progress,
-      practiceIds: [
-        ...progress.practiceIds.slice(startingIndex),
-        ...progress.practiceIds.slice(0, startingIndex),
-      ],
-    });
-  }
 
   return (
     <main className="app">
@@ -42,7 +30,7 @@ export function PracticeListPage() {
       <section className="practice-page" aria-labelledby="practiceListTitle">
         <div className="practice-page-heading">
           <h2 id="practiceListTitle">我的待練習詞彙</h2>
-          <p>這些詞彙會依收錄順序排列，完成複習後會自動從此清單移除。</p>
+          <p>這些詞彙會依收錄順序排列；複習不會變更順序，完成複習後才會自動從此清單移除。</p>
         </div>
         {isLoading ? (
           <div className="done-state">正在載入詞彙…</div>
@@ -55,7 +43,7 @@ export function PracticeListPage() {
                   <span className="category-tag">{word.category}</span>
                   <a className="practice-word" href={word.url} target="_blank" rel="noreferrer">{word.word}</a>
                   <p>{word.reading}</p>
-                  <Link className="practice-start" href="/review" onClick={() => startReviewFrom(word.id)}>開始複習</Link>
+                  <Link className="practice-start" href={"/review?start=" + word.id}>開始複習</Link>
                 </div>
               </article>
             ))}
