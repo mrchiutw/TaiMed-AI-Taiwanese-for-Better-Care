@@ -1,0 +1,37 @@
+@import "./reference.css";
+
+.body-mark { display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: #fff; font-size: 2rem; font-weight: 900; }
+.account-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: -6px 0 18px; padding: 11px 14px; border: 1px solid rgba(0,109,119,.2); border-radius: 8px; background: rgba(255,255,255,.9); color: var(--muted); font-weight: 700; }
+.account-row a { font-weight: 800; }
+.account-row .sync-copy { margin-left: auto; color: var(--teal-dark); }
+.review-link { text-decoration: none; }
+.review-tools { position: relative; align-items: flex-start; }
+.practice-page { display: grid; gap: 18px; }
+.practice-page-heading { display: grid; gap: 5px; }
+.practice-page-heading h2 { margin: 0; font-size: clamp(1.35rem, 4vw, 1.75rem); }
+.practice-page-heading p { margin: 0; color: var(--muted); line-height: 1.6; }
+.practice-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.practice-item { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 12px; min-height: 116px; padding: 18px 18px 48px; border: 1px solid var(--line); border-left: 6px solid var(--teal); background: rgba(255,255,255,.94); box-shadow: 0 7px 18px rgba(30,47,60,.08); }
+.practice-item[data-code="I"] { border-left-color: var(--coral); }
+.practice-index { color: var(--teal); font-size: .82rem; font-weight: 900; letter-spacing: .06em; }
+.practice-item[data-code="I"] .practice-index { color: var(--coral-dark); }
+.practice-item > div { display: grid; align-content: start; gap: 5px; }
+.practice-item .category-tag { width: max-content; max-width: 100%; }
+.practice-word { color: var(--ink); font-size: 1.45rem; font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
+.practice-word:hover { color: var(--teal-dark); }
+.practice-item p { margin: 0; color: var(--muted); font-size: .96rem; overflow-wrap: anywhere; }
+.practice-start { position: absolute; right: 12px; bottom: 12px; width: max-content; padding: 5px 8px; border: 1px solid rgba(0,109,119,.28); border-radius: 999px; background: #fff; color: var(--teal-dark); font-size: .78rem; font-weight: 900; line-height: 1; text-decoration: none; }
+.practice-start:hover { border-color: var(--coral); background: var(--rose-soft); color: var(--coral-dark); }
+.word-card[data-code="I"] { border-left-color: var(--coral); }
+.word-card[data-code="I"] .category-tag { background: var(--rose-soft); color: var(--coral-dark); }
+.word-star[data-state="practice"] { color: var(--gold); }
+.review-shell { width: min(560px, 100%); margin: 0 auto; }
+.review-card { min-height: 330px; text-align: center; }
+.review-front, .review-back { display: grid; gap: 18px; align-content: center; min-height: 220px; }
+.review-word { margin: 0; color: var(--ink); font-size: clamp(2rem, 8vw, 3.6rem); font-weight: 900; line-height: 1.2; overflow-wrap: anywhere; }
+.review-hint { margin: 0; color: var(--muted); line-height: 1.6; }
+.review-answer { margin: 0; color: var(--muted); line-height: 1.65; text-align: left; }
+.review-answer strong { color: var(--ink); }
+.review-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.review-actions .btn-skip { background: #edf2f4; color: var(--muted); }
+@media (max-width: 640px) { .account-row .sync-copy { flex-basis: 100%; margin-left: 0; } }
