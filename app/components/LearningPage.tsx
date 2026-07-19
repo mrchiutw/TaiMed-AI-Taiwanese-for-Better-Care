@@ -51,6 +51,14 @@ export function LearningPage() {
     commit(next, decision === "practice" ? "已將「" + word.word + "」收錄到練習區。" : "已跳過「" + word.word + "」。");
   }
 
+  function navigateCard(direction: -1 | 1) {
+    const visibleIndex = progress.visibleIndex + direction;
+    if (visibleIndex < 0 || visibleIndex >= currentIds.length) return;
+    replaceProgress({ ...progress, visibleIndex });
+    setNotice("");
+    setCopyStatus("");
+  }
+
   function undo() {
     const previous = undoStack.at(-1);
     if (!previous) return;
@@ -176,6 +184,12 @@ export function LearningPage() {
             <div className="word-body">
               <p className="reading"><span className="reading-label">音讀 </span>{current.reading}</p>
               {current.definition && <p className="definition"><span className="definition-label">釋義 </span>{current.definition}</p>}
+            </div>
+            <div className="card-nav-actions" aria-label="詞卡導覽">
+              <button className="btn-card-nav" type="button" disabled={progress.visibleIndex === 0}
+                onClick={() => navigateCard(-1)}>上一個</button>
+              <button className="btn-card-nav" type="button" disabled={progress.visibleIndex >= currentIds.length - 1}
+                onClick={() => navigateCard(1)}>下一個</button>
             </div>
             <div className="card-actions">
               <button className="btn-keep" type="button" onClick={() => choose(current, "practice")}>收錄到練習區</button>
