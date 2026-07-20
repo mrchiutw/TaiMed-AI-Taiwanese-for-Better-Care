@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const metadataBase = new URL(protocol + "://" + host);
-  const title = "Taiwanese Vocabulary Practice";
-  const description = "A personal Taiwanese medical vocabulary study tool.";
+  const title = "TâiMed | Taiwanese for Better Care";
+  const description = "An interactive learning tool that helps medical students and young clinicians communicate with Taiwanese-speaking older adults.";
   return {
     metadataBase,
     title,
